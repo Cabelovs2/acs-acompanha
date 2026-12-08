@@ -1,0 +1,8 @@
+{
+  "appId": "br.acs.acompanha",
+  "appName": "ACS Acompanha",
+  "webDir": "dist",
+  "android": {
+    "useLegacyBridge": true
+  }
+}

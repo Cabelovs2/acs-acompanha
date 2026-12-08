@@ -1,0 +1,53 @@
+name: APK Android
+
+# Gera o APK a cada alteração na branch main e publica em "Releases".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run build
+      - name: Gerar projeto Android
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Chave fixa (permite atualizar o app sem desinstalar)
+        run: |
+          mkdir -p ~/.android
+          cp android-config/debug.keystore ~/.android/debug.keystore
+      - name: Compilar APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Renomear
+        run: |
+          VERSAO=$(node -p "require('./package.json').version")
+          cp android/app/build/outputs/apk/debug/app-debug.apk "ACS-Acompanha-${VERSAO}-b${{ github.run_number }}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: "*.apk"
+      - name: Publicar em Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: "Versão ${{ github.run_number }}"
+          body: "APK gerado automaticamente a partir de ${{ github.sha }}. Baixe o arquivo .apk abaixo e instale no celular."
+          files: "*.apk"
+          make_latest: true
