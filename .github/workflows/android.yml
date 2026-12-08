@@ -34,7 +34,7 @@ jobs:
       - name: Compilar APK (versão final, não-debug)
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon
-      - name: Alinhar e assinar (chave fixa: atualizações instalam por cima)
+      - name: "Alinhar e assinar (chave fixa, atualizações instalam por cima)"
         run: |
           VERSAO=$(node -p "require('./package.json').version")
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
