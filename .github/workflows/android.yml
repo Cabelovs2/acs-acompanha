@@ -28,6 +28,9 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+          VERSAO=$(node -p "require('./package.json').version")
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"$VERSAO\"/" android/app/build.gradle
+          grep -E "versionCode|versionName|minSdk" android/app/build.gradle android/variables.gradle
       - name: Chave fixa (permite atualizar o app sem desinstalar)
         run: |
           mkdir -p ~/.android
