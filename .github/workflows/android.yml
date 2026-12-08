@@ -31,17 +31,21 @@ jobs:
           VERSAO=$(node -p "require('./package.json').version")
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"$VERSAO\"/" android/app/build.gradle
           grep -E "versionCode|versionName|minSdk" android/app/build.gradle android/variables.gradle
-      - name: Chave fixa (permite atualizar o app sem desinstalar)
-        run: |
-          mkdir -p ~/.android
-          cp android-config/debug.keystore ~/.android/debug.keystore
-      - name: Compilar APK
+      - name: Compilar APK (versão final, não-debug)
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
-      - name: Renomear
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Alinhar e assinar (chave fixa: atualizações instalam por cima)
         run: |
           VERSAO=$(node -p "require('./package.json').version")
-          cp android/app/build/outputs/apk/debug/app-debug.apk "ACS-Acompanha-${VERSAO}-b${{ github.run_number }}.apk"
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          ls android/app/build/outputs/apk/release/
+          "$BT/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk alinhado.apk
+          SAIDA="ACS-Acompanha-${VERSAO}-b${{ github.run_number }}.apk"
+          "$BT/apksigner" sign --ks android-config/debug.keystore --ks-pass pass:android \
+            --ks-key-alias androiddebugkey --key-pass pass:android \
+            --v1-signing-enabled true --v2-signing-enabled true --out "$SAIDA" alinhado.apk
+          rm alinhado.apk
+          "$BT/apksigner" verify --verbose "$SAIDA"
       - uses: actions/upload-artifact@v4
         with:
           name: apk
