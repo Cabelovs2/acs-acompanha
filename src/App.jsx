@@ -7,10 +7,12 @@ import Domicilio from './pages/Domicilio'
 import Pessoa from './pages/Pessoa'
 import Acompanhamentos from './pages/Acompanhamentos'
 import Ajustes from './pages/Ajustes'
+import Mapa from './pages/Mapa'
 
 const NAV = [
   { to: '/', icone: '🏠', texto: 'Hoje', end: true },
   { to: '/domicilios', icone: '📍', texto: 'Famílias' },
+  { to: '/mapa', icone: '🗺️', texto: 'Mapa' },
   { to: '/acompanhamentos', icone: '🩺', texto: 'Casos' },
   { to: '/ajustes', icone: '⚙️', texto: 'Ajustes' },
 ]
@@ -39,6 +41,7 @@ export default function App() {
           <Route path="/domicilios/:id" element={<Domicilio />} />
           <Route path="/pessoas/:id" element={<Pessoa />} />
           <Route path="/acompanhamentos" element={<Acompanhamentos />} />
+          <Route path="/mapa" element={<Mapa />} />
           <Route path="/ajustes" element={<Ajustes />} />
         </Routes>
       </main>
