@@ -15,7 +15,7 @@ Funciona como **APK Android** e também no **navegador** (celular ou computador)
 
 1. Abra a página **Releases** do repositório (ou `…/releases/latest`).
 2. Baixe o arquivo `ACS-Acompanha-….apk`.
-3. Abra o arquivo e permita "instalar apps desta fonte" quando o Android pedir.
+3. Abra o arquivo pelo app **Arquivos → Downloads** (não pelo botão "Abrir" do navegador) e permita "instalar apps desta fonte".
 4. Ao ligar o alerta, permita a localização **"Permitir o tempo todo"** e as notificações.
 
 Novas versões instalam por cima da antiga, sem perder os dados.
