@@ -56,7 +56,7 @@ export default function Painel() {
       <div className="cartoes-numeros">
         <div className="numero"><strong>{atrasados.length}</strong><span>atrasados</span></div>
         <div className="numero"><strong>{hoje.length}</strong><span>para hoje</span></div>
-        <div className="numero"><strong>{dados.nVisitas}</strong><span>visitas no mês</span></div>
+        <Link to="/relatorio" className="numero numero-link"><strong>{dados.nVisitas}</strong><span>visitas no mês ›</span></Link>
         <div className="numero"><strong>{dados.nPessoas}</strong><span>pessoas</span></div>
       </div>
 

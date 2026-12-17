@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Capacitor } from '@capacitor/core'
+import { Link } from 'react-router-dom'
 import { apagarTudo, exportarBackup, importarBackup } from '../db'
 import { lerAjustes, salvarAjustes } from '../geo'
 
@@ -38,6 +39,11 @@ export default function Ajustes() {
   return (
     <div className="pagina">
       <h1>Ajustes</h1>
+
+      <Link to="/relatorio" className="item cartao-link">
+        <div><strong>📊 Relatório mensal de visitas</strong><div className="sutil">Totais do mês, por motivo e faixa etária, planilha e PDF</div></div>
+        <span>›</span>
+      </Link>
 
       <section className="cartao form">
         <h2>Alerta de proximidade</h2>

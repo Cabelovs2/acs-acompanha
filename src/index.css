@@ -156,3 +156,40 @@ details summary { cursor: pointer; padding: .25rem 0; }
 .nav-item { min-width: 0; }
 .voce { width: 22px; height: 22px; border-radius: 50%; background: #111827; border: 4px solid #fff; box-shadow: 0 0 0 6px #11182733; }
 .legenda i.voce-mini { background: #111827; }
+
+/* ---------- Relatório ---------- */
+.so-desktop { display: none; }
+@media (min-width: 900px) { .nav-item.so-desktop { display: flex; } }
+.numero-link { text-decoration: none; color: inherit; }
+.numero-link span { color: var(--cor); }
+.cartao-link { margin: .5rem 0; }
+.seletor-mes { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+.seletor-mes strong { font-size: 1.1rem; }
+.seletor-mes .btn { min-width: 48px; font-size: 1.3rem; }
+.seletor-mes .btn:disabled { opacity: .35; }
+.relatorio .cartoes-numeros .numero span { line-height: 1.2; display: block; }
+.barras { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.barras li { display: grid; grid-template-columns: minmax(90px, 40%) 1fr auto; align-items: center; gap: .6rem; font-size: .9rem; }
+.barras-nome { line-height: 1.25; }
+.barras-trilho, .barra-mini { background: #e2e8f0; border-radius: 99px; height: 10px; overflow: hidden; display: block; }
+.barras-trilho span, .barra-mini span { display: block; height: 100%; background: var(--cor); border-radius: 99px; }
+.tabela { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.tabela th { text-align: left; color: var(--sutil); font-weight: 500; border-bottom: 1px solid var(--borda); padding: .4rem .3rem; }
+.tabela td { border-bottom: 1px solid #f1f5f9; padding: .45rem .3rem; vertical-align: top; }
+.tabela td:not(:first-child), .tabela th:not(:first-child) { text-align: center; }
+.detalhe-visitas .tabela td, .detalhe-visitas .tabela th { text-align: left !important; }
+.bolinha { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .4rem; }
+.cobertura summary { display: grid; grid-template-columns: minmax(110px, 40%) 1fr auto; align-items: center; gap: .6rem; padding: .45rem 0; list-style: none; }
+.cobertura summary::-webkit-details-marker { display: none; }
+.linha-numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; text-align: center; }
+.linha-numeros strong { display: block; font-size: 1.4rem; color: var(--cor); }
+.linha-numeros span { font-size: .75rem; color: var(--sutil); }
+.so-imprimir { display: none; }
+@media print {
+  .nav, .nao-imprimir { display: none !important; }
+  .so-imprimir { display: block; }
+  body, :root { background: #fff; }
+  .conteudo { padding: 0; max-width: none; }
+  .cartao { break-inside: avoid; border-color: #ccc; }
+  .barras-trilho span, .barra-mini span, .bolinha { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
